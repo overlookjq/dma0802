@@ -1,0 +1,34 @@
+package dma_pkg;
+  parameter int APB_AW = 12;
+  parameter int APB_DW = 32;
+  parameter int NUM_CH = 4;
+  parameter int AXI_AW = 32;
+  parameter int AXI_DW = 32;
+  parameter int AXI_IW = 4;
+  typedef struct packed {
+    logic [31:0] src_addr;
+    logic [31:0] dst_addr;
+    logic [15:0] x_size;
+    logic [15:0] y_size;
+    logic signed [31:0] src_stride;
+    logic signed [31:0] dst_stride;
+    logic [3:0] burst_len;
+    logic done_irq_en;
+    logic err_irq_en;
+  } ch_cfg_t;
+  localparam logic [APB_AW-1:0] DMA_VER_ADDR = 12'h000;
+  localparam logic [APB_AW-1:0] DMA_CTRL_ADDR = 12'h004;
+  localparam logic [APB_AW-1:0] DMA_INT_STA_ADDR = 12'h008;
+  localparam logic [APB_AW-1:0] DMA_INT_MSK_ADDR = 12'h00c;
+  localparam logic [APB_AW-1:0] CH_BASE [NUM_CH] = '{12'h100, 12'h200, 12'h300, 12'h400};
+  localparam logic [7:0] CH_CTRL_OFF = 8'h00;
+  localparam logic [7:0] CH_SRC_ADDR_OFF = 8'h04;
+  localparam logic [7:0] CH_DST_ADDR_OFF = 8'h08;
+  localparam logic [7:0] CH_X_SIZE_OFF = 8'h0c;
+  localparam logic [7:0] CH_Y_SIZE_OFF = 8'h10;
+  localparam logic [7:0] CH_SRC_STRIDE_OFF = 8'h14;
+  localparam logic [7:0] CH_DST_STRIDE_OFF = 8'h18;
+  localparam logic [7:0] CH_STATUS_OFF = 8'h1c;
+  localparam logic [7:0] CH_INT_STA_OFF = 8'h20;
+  localparam logic [7:0] CH_XFER_CNT_OFF = 8'h24;
+endpackage

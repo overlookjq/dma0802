@@ -1,0 +1,47 @@
+# Simulator build products, waveforms, and coverage databases
+csrc/
+*.daidir/
+*.vdb/
+simv
+simv.*
+*.fsdb
+*.vcd
+*.vpd
+*.wlf
+*.log
+ucli.key
+vc_hdrs.h
+check_fsearch_db
+fsearch.stat
+/work_m1/
+/work_m2/
+/sim/build/
+/sim/cov/
+/sim/log/
+/sim/wave/
+/sim/urg*/
+/sim/fsdbreportLog/
+/sim/vdCovLog/
+/sim/verdiLog/
+/sim/novas.conf
+/sim/novas.rc
+/sim/report.txt
+/sim/m7_code_dut_only_manifest.txt
+
+# Keep the milestone reports alongside the simulation documentation
+/sim/m7_code_phase_*/**
+!/sim/m7_code_phase_*/*.md
+
+# Local editor files, caches, and snapshots
+.vscode/
+.fsm.sch.verilog.xml
+__pycache__/
+*.pyc
+*.swp
+*.bak*
+*.orig
+.codex_backup_*/
+codex_backup_*/
+/tb.zip
+/sim/m7_code_phase_a_package.zip
+/DMA0802_新对话交接提示词.md

@@ -1,0 +1,4 @@
+begin
+  line+cond+fsm+branch+tgl
+  -tree dma_tb_top.u_dut
+end
